@@ -31,7 +31,7 @@ export default function NotionHeader() {
         <div className="notion-brand">
           <div className="notion-avatar-wrapper">
             <img
-              src="/haku-avatar.jpg"
+              src={`${import.meta.env.BASE_URL}haku-avatar.jpg`}
               alt="赈早见琥珀主"
               className="notion-haku-avatar"
             />
