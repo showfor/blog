@@ -13,20 +13,34 @@ jobs:
     # 需要 GitHub Secrets：CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID
     # （在仓库 Settings → Secrets and variables → Actions 配置，不会显示明文）
     steps:
-      - uses: actions/checkout@v4
+      - name: Check Cloudflare Secrets
+        id: check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID not configured, skipping Worker deployment."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        if: steps.check.outputs.skip != 'true'
+
+      - uses: actions/setup-node@v6
+        if: steps.check.outputs.skip != 'true'
         with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: workers/log-relay/package-lock.json
+          node-version: '22'
 
       - name: Install wrangler
-        run: |
-          cd workers/log-relay
-          npm install
+        if: steps.check.outputs.skip != 'true'
+        working-directory: workers/log-relay
+        run: npm install
 
       - name: Deploy Worker (log-relay)
+        if: steps.check.outputs.skip != 'true'
         working-directory: workers/log-relay
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
