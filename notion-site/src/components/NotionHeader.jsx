@@ -67,7 +67,7 @@ export default function NotionHeader() {
         </div>
       </header>
 
-      {/* 英雄区：大标题 + 琥珀色气泡 + 《百年孤独》深邃段落 */}
+      {/* 英雄区：大标题 + 琥珀色气泡 + 典藏名言卡片 */}
       <div className="notion-hero-section">
         {/* 大标题与琥珀色高亮气泡 */}
         <h1 className="notion-hero-title">
@@ -78,7 +78,7 @@ export default function NotionHeader() {
           </span>
         </h1>
 
-        {/* 《百年孤独》精选名言随机展示与深度考据组件 */}
+        {/* 典藏文学名言随机展示与深度考据组件（《百年孤独》 / 《三体》） */}
         <SolitudeQuote />
       </div>
     </>
